@@ -1,12 +1,14 @@
 from sqlmodel import SQLModel, create_engine, Session ,Field
-from datetime import datetime
+from datetime import datetime,timedelta
 engine = create_engine("sqlite:///short_link.db")
 class Link(SQLModel,table=True):
     __tablename__="links"
     id:int = Field(primary_key=True)
-    link: str = Field(unique=True)
+    link: str 
     short:str = Field(unique=True)
     created_at:datetime
+    expires_at: datetime
+    clicks: int = Field(default=0)
 SQLModel.metadata.create_all(engine)
 
 
